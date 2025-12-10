@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics AI - Consulta Inteligente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-brain logo-icon"></i>
+                <h1>Analytics AI</h1>
+                <span class="subtitle">Consulta Inteligente em Linguagem Natural</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-card">
+                    <div class="input-header">
+                        <i class="fas fa-database"></i>
+                        <h2>Faça sua consulta</h2>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="question" placeholder="Exemplo: Quais foram os 5 produtos mais vendidos no último trimestre?"></textarea>
+                        <div class="input-footer">
+                            <span class="hint">
+                                <i class="fas fa-lightbulb"></i>
+                                Pergunte sobre vendas, clientes, produtos e mais...
+                            </span>
+                            <button id="send" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Executar Consulta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SQL Output -->
+            <section id="sql-section" class="sql-section hidden">
+                <div class="sql-card">
+                    <div class="sql-header">
+                        <i class="fas fa-code"></i>
+                        <h3>SQL Gerado</h3>
+                        <button id="copy-sql" class="copy-btn">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                    <pre id="sql-output"></pre>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="results-card">
+                    <div class="results-header">
+                        <i class="fas fa-table"></i>
+                        <h3>Resultados da Consulta</h3>
+                        <span id="results-count" class="results-count"></span>
+                    </div>
+                    <div class="table-container">
+                        <table id="result-table"></table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Processando sua consulta...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

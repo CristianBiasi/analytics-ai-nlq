@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.so
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+
+# Dados e arquivos sensíveis
+converter.py
+Converter.py
+sqlGenerator.py
+SqlGenerator.py
+dados_anonimizados3.csv
+
+# Jupyter
+.ipynb_checkpoints/
